@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Về EGG - Hành Trình Tái Sinh | EGG - Ecommerce Gen Green</title>
+    <meta name="description" content="Khám phá câu chuyện của EGG Project từ cuộc thi COFER Talent. Tìm hiểu quy trình tái chế giấy thủ công và sứ mệnh bảo vệ môi trường tại Xưởng Thủ Đức.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Lora:ital@0;1&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cloud-dancer': '#F0EEE9',
+                        'coal-gray': '#2B2B2B',
+                        'muted-forest': '#8EB48B',
+                        'sunset-coral': '#F0686C',
+                        'ice-melt': '#ADC5DD',
+                        'warm-sand': '#DCC7B6'
+                    },
+                    fontFamily: {
+                        'fraunces': ['Fraunces', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'lora': ['Lora', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        body { background-color: #F0EEE9; color: #2B2B2B; font-family: 'Lora', serif; }
+        h1, h2, h3, .font-heading { font-family: 'Fraunces', serif; }
+        .font-sans-ui { font-family: 'Montserrat', sans-serif; }
+        header { position: sticky; top: 0; z-index: 50; background-color: rgba(240, 238, 233, 0.95); backdrop-filter: blur(8px); }
+        
+        /* Hiệu ứng mờ dần cho Scrollytelling */
+        .step-card {
+            transition: all 0.5s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased" x-data="{ mobileMenuOpen: false, cartCount: 0 }">
+
+    <header class="border-b border-warm-sand/30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html">
+                        <img class="h-16 w-auto object-contain rounded-full" src="https://storage.googleapis.com/user_uploaded_files/image_989d23.jpg" alt="EGG Logo">
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="font-sans-ui text-coal-gray hover:text-muted-forest font-semibold text-lg">Trang Chủ</a>
+                    <a href="products.html" class="font-sans-ui text-coal-gray hover:text-muted-forest font-semibold text-lg">Sản Phẩm</a>
+                    <a href="b2b.html" class="font-sans-ui text-coal-gray hover:text-muted-forest font-semibold text-lg">Khách Sỉ B2B</a>
+                    <a href="about.html" class="font-sans-ui text-muted-forest border-b-2 border-muted-forest font-bold text-lg">Về EGG</a>
+                </nav>
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="cart.html" class="relative text-coal-gray hover:text-sunset-coral transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-coal-gray focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative bg-coal-gray text-cloud-dancer py-24 lg:py-32 overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40 mix-blend-overlay">
+            <img src="https://images.unsplash.com/photo-1621274220353-8344e1122a61?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Background Xưởng giấy">
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="text-muted-forest font-sans-ui font-bold uppercase tracking-widest text-sm mb-4 block">Về EGG Project</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold font-fraunces mb-6 leading-tight">Chúng tôi không bán giấy,<br>chúng tôi ươm mầm sự sống.</h1>
+            <p class="text-lg md:text-xl font-lora text-gray-300 leading-relaxed max-w-2xl mx-auto">
+                Từ những trang giấy vụn bỏ đi tại các trường học và văn phòng, EGG Project ra đời với sứ mệnh trao cho rác thải một vòng đời mới - một vòng đời kết thúc bằng việc nảy mầm xanh tươi.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-cloud-dancer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-coal-gray font-fraunces mb-6">Hành Trình Tự Hào Từ COFER Talent 2026</h2>
+                    <p class="text-gray-600 font-lora mb-4 text-lg leading-relaxed">
+                        Khởi nguồn từ cuộc thi sinh viên COFER Talent 2026 với chủ đề "Go Green - Go Ecommerce!", đội ngũ EGG mang trong mình khát vọng chứng minh: Thương mại điện tử và bảo vệ môi trường không phải là hai thái cực đối lập.
+                    </p>
+                    <p class="text-gray-600 font-lora mb-8 text-lg leading-relaxed">
+                        Tại <strong class="text-coal-gray font-sans-ui">Xưởng Thủ Đức</strong>, chúng tôi ứng dụng công nghệ ép bột giấy thủ công kết hợp kỹ thuật kiểm soát độ ẩm hiện đại, đảm bảo hạt giống ngủ đông an toàn trong từng thớ giấy cho đến khi đến tay bạn.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-warm-sand shadow-sm flex-1 text-center">
+                            <span class="block text-3xl font-fraunces text-muted-forest font-bold">100%</span>
+                            <span class="text-sm font-sans-ui text-coal-gray font-bold uppercase">Giấy Tái Chế</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-warm-sand shadow-sm flex-1 text-center">
+                            <span class="block text-3xl font-fraunces text-sunset-coral font-bold">>80%</span>
+                            <span class="text-sm font-sans-ui text-coal-gray font-bold uppercase">Tỷ Lệ Nảy Mầm</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative aspect-square rounded-3xl overflow-hidden shadow-xl border-8 border-white">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Đội ngũ sinh viên xanh">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-sunset-coral font-sans-ui font-bold uppercase tracking-wider text-sm mb-2 block">Trách nhiệm cộng đồng</span>
+                <h2 class="text-4xl font-extrabold text-coal-gray font-fraunces">Cuộc Đời Mới Của Trái Tim Cũ</h2>
+                <p class="mt-4 text-gray-500 font-lora text-lg max-w-2xl mx-auto">Cuộn xuống để xem cách chúng tôi hô biến giấy vụn văn phòng thành những vườn cây mini ngay trên bàn làm việc của bạn.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-12 relative">
+                
+                <div class="md:w-1/2 hidden md:block">
+                    <div class="sticky top-28 aspect-[3/4] rounded-3xl overflow-hidden shadow-lg border border-warm-sand/50">
+                        <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Quy trình làm giấy">
+                        <div class="absolute inset-0 bg-coal-gray/10 mix-blend-multiply"></div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2 space-y-24 py-12">
+                    
+                    <div class="step-card bg-cloud-dancer p-8 rounded-3xl border border-warm-sand relative">
+                        <div class="absolute -top-6 -left-6 w-12 h-12 bg-coal-gray text-white rounded-full flex items-center justify-center font-fraunces text-2xl font-bold shadow-md">1</div>
+                        <h3 class="text-2xl font-bold font-sans-ui text-coal-gray mb-3">Thu Gom Giấy Vụn</h3>
+                        <p class="text-gray-600 font-lora leading-relaxed mb-4">Mạng lưới thu gom của EGG hoạt động mạnh mẽ tại các trường học và khu văn phòng. Những bản in hỏng, tài liệu cũ thay vì ra bãi rác sẽ được tập kết về Xưởng Thủ Đức.</p>
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=400&auto=format&fit=crop" class="md:hidden w-full h-48 object-cover rounded-xl mt-4" alt="Thu gom rác">
+                    </div>
+
+                    <div class="step-card bg-warm-sand/20 p-8 rounded-3xl border border-warm-sand relative">
+                        <div class="absolute -top-6 -left-6 w-12 h-12 bg-muted-forest text-white rounded-full flex items-center justify-center font-fraunces text-2xl font-bold shadow-md">2</div>
+                        <h3 class="text-2xl font-bold font-sans-ui text-coal-gray mb-3">Nghiền Bột & Lọc Mực</h3>
+                        <p class="text-gray-600 font-lora leading-relaxed mb-4">Giấy được xé nhỏ, ngâm nước và nghiền thành bột nhuyễn. Tại đây, chúng tôi áp dụng quy trình lọc màu hoàn toàn tự nhiên, không sử dụng hóa chất tẩy trắng độc hại (Clo) để giữ phôi giấy an toàn nhất.</p>
+                    </div>
+
+                    <div class="step-card bg-ice-melt/20 p-8 rounded-3xl border border-ice-melt relative">
+                        <div class="absolute -top-6 -left-6 w-12 h-12 bg-ice-melt text-coal-gray rounded-full flex items-center justify-center font-fraunces text-2xl font-bold shadow-md">3</div>
+                        <h3 class="text-2xl font-bold font-sans-ui text-coal-gray mb-3">Phối Trộn Hạt Giống</h3>
+                        <p class="text-gray-600 font-lora leading-relaxed mb-4">Đây là công đoạn "bắt mạch sống". Các loại hạt dễ nảy mầm (hoa dại, cà chua, húng quế) được trộn đều vào bột giấy. Thợ thủ công sẽ dùng khuôn (deckle) vớt bột lên, tạo hình thành từng tấm thiệp mỏng dính.</p>
+                    </div>
+
+                    <div class="step-card bg-sunset-coral/10 p-8 rounded-3xl border border-sunset-coral/30 relative">
+                        <div class="absolute -top-6 -left-6 w-12 h-12 bg-sunset-coral text-white rounded-full flex items-center justify-center font-fraunces text-2xl font-bold shadow-md">4</div>
+                        <h3 class="text-2xl font-bold font-sans-ui text-coal-gray mb-3">Phơi Khô & Đóng Gói Xanh</h3>
+                        <p class="text-gray-600 font-lora leading-relaxed mb-4">Giấy được ép ráo nước và phơi khô tự nhiên dưới nắng nhẹ. Khi đến tay bạn, sản phẩm được đóng gói 100% bằng hộp carton tái chế, bó bằng dây thừng, tuyệt đối nói không với màng bọc nilon hay xốp bong bóng.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-coal-gray text-cloud-dancer pt-16 pb-8 border-t-4 border-muted-forest">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div class="lg:col-span-1">
+                    <img src="https://storage.googleapis.com/user_uploaded_files/image_989d23.jpg" alt="EGG Logo" class="h-16 w-auto object-contain rounded-full mb-6 bg-cloud-dancer p-1">
+                    <p class="text-gray-400 font-lora mb-6 text-sm">EGG Project - Khởi nguồn từ Cofer Talent 2026. Giải pháp thương mại điện tử xanh, kết nối kinh doanh và môi trường.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold font-fraunces text-white mb-4 uppercase tracking-wider">Danh Mục Sản Phẩm</h3>
+                    <ul class="space-y-3 font-lora text-gray-400">
+                        <li><a href="products.html" class="hover:text-muted-forest transition">Thư cảm ơn B2B</a></li>
+                        <li><a href="products.html" class="hover:text-muted-forest transition">Thiệp chúc mừng nảy mầm</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold font-fraunces text-white mb-4 uppercase tracking-wider">Doanh Nghiệp (B2B)</h3>
+                    <ul class="space-y-3 font-lora text-gray-400">
+                        <li><a href="b2b.html" class="hover:text-muted-forest transition">Chính sách giá sỉ</a></li>
+                        <li><a href="b2b.html#sample" class="hover:text-muted-forest transition">Yêu cầu bộ mẫu (Sample Kit)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold font-fraunces text-white mb-4 uppercase tracking-wider">Liên Kết Nhanh</h3>
+                    <ul class="space-y-3 font-lora text-gray-400">
+                        <li><a href="about.html" class="hover:text-muted-forest transition text-white">Về Xưởng Thủ Đức</a></li>
+                        <li><button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-muted-forest transition text-left">Lên đầu trang &uarr;</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-700 text-center md:text-left">
+                <p class="text-sm text-gray-500 font-sans-ui">&copy; 2026 EGG Project - Cofer Talent.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
